@@ -44,3 +44,27 @@ def matrix_multiply(
     right_mat = np.array(right)
     result = left_mat @ right_mat
     return result.tolist()
+
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    array = np.array(matrix)
+    return array.T.tolist()
+
+
+def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    mat = np.array(matrix)
+    vec = np.array(vector)
+    solution = np.linalg.solve(mat, vec)
+    return np.round(solution, 6).tolist()
+
+
+def tensor_channel_mean(tensor: list) -> list:
+    array = np.array(tensor)
+    mean_array = array.mean(axis=-1)
+    return mean_array.tolist()
+
+
+def point_distance(first: list[float], second: list[float]) -> float:
+    point_a = np.array(first)
+    point_b = np.array(second)
+    distance = np.linalg.norm(point_a - point_b)
+    return round(float(distance), 6)
